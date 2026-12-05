@@ -36,7 +36,10 @@
         <h1>Loja de Tecnologia Uíge</h1>
         <p>Bem-vindo ao nosso atendimento virtual!</p>
         <p>O nosso chatbot está preparado para ajudar com informações sobre produtos, serviços, preços e assistência técnica.</p>
-        <a href="#" target="_blank">Aceder ao Chatbot</a>
+
+        <a href="https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat" target="_blank">
+            Aceder ao Chatbot
+        </a>
     </div>
 </body>
 </html>
