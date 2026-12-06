@@ -520,6 +520,7 @@
 <script type="module">
     import {
         createChat
+        
     } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
@@ -542,6 +543,10 @@
             }
         }
     });
+    document.getElementById('limpar-chat').addEventListener('click', () => {
+    localStorage.removeItem('n8n-chat/sessionId');
+    window.location.reload();
+});
 </script>
 
 </body>
