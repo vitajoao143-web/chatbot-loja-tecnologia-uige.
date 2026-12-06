@@ -4,408 +4,543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Loja de Tecnologia Uíge</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Estilo oficial do chatbot -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat@2.4.2/dist/style.css" rel="stylesheet">
 
 <style>
 :root {
-    --azul:#123c69;
-    --azul-escuro:#071d38;
-    --azul-claro:#eaf3fc;
-    --chat--color-primary:#123c69;
-    --chat--color-primary-shade-50:#0d3157;
-    --chat--color-primary-shade-100:#092746;
-    --chat--window--width:420px;
-    --chat--window--height:620px;
-    --chat--border-radius:16px;
+    --azul: #0756a5;
+    --azul-escuro: #062b50;
+    --azul-claro: #eaf4ff;
+    --amarelo: #ffb703;
+    --branco: #ffffff;
+    --texto: #263445;
+    --cinza: #f4f7fb;
 }
 
 * {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html { scroll-behavior:smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    font-family:Arial, sans-serif;
-    color:#243247;
-    background:
-      linear-gradient(rgba(245,248,252,.93),rgba(245,248,252,.93)),
-      url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80");
-    background-size:cover;
-    background-position:center;
-    background-attachment:fixed;
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto);
+    background: #f5f8fc;
 }
 
 /* CABEÇALHO */
 
 header {
-    background:
-      linear-gradient(rgba(5,25,55,.92),rgba(10,55,100,.93)),
-      url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80");
-    background-size:cover;
-    background-position:center;
-    color:white;
-    padding:17px 6%;
-    position:sticky;
-    top:0;
-    z-index:100;
-    box-shadow:0 3px 15px #0003;
+    background: linear-gradient(rgba(3, 28, 55, .91), rgba(3, 28, 55, .91)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
 }
 
-.navbar {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size:21px;
-    font-weight:bold;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-.logo span { color:#55c5ff; }
+.logo span {
+    color: var(--amarelo);
+}
 
 nav {
-    display:flex;
-    align-items:center;
-    gap:18px;
-    flex-wrap:wrap;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
 }
 
 nav a {
-    color:white;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
 }
 
-nav a:hover { color:#55c5ff; }
-
-.btn-limpar {
-    border:1px solid #ffcccc;
-    background:#a92c36;
-    color:white;
-    padding:10px 14px;
-    border-radius:7px;
-    font-weight:bold;
-    cursor:pointer;
+nav a:hover {
+    color: var(--amarelo);
 }
 
-.btn-limpar:hover { background:#7d1822; }
-
-/* DESTAQUE */
+/* DESTAQUE PRINCIPAL */
 
 .hero {
-    min-height:440px;
-    padding:85px 8%;
-    display:flex;
-    align-items:center;
-    color:white;
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: white;
+
     background:
-      linear-gradient(90deg,#041630e8,#04163066),
-      url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=85");
-    background-size:cover;
-    background-position:center;
+    linear-gradient(90deg, rgba(2, 24, 48, .94), rgba(2, 24, 48, .48)),
+    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+    background-position: center;
 }
 
-.hero-content { max-width:650px; }
+.hero-conteudo {
+    max-width: 680px;
+}
 
 .hero h1 {
-    font-size:clamp(32px,5vw,52px);
-    line-height:1.15;
-    margin-bottom:20px;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--amarelo);
 }
 
 .hero p {
-    font-size:17px;
-    line-height:1.7;
-    margin-bottom:28px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #e5edf7;
 }
 
-.btn {
-    display:inline-block;
-    padding:14px 25px;
-    background:#1685d4;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
-    font-weight:bold;
+.botao {
+    display: inline-block;
+    background: var(--amarelo);
+    color: #14283e;
+    padding: 13px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
 }
 
-.btn:hover { background:#0b5b9b; }
+.botao:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 35px 8%;
+    background: white;
+}
+
+.beneficio {
+    text-align: center;
+    padding: 18px;
+}
+
+.beneficio .icone {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.beneficio h3 {
+    color: var(--azul-escuro);
+    font-size: 16px;
+}
+
+.beneficio p {
+    font-size: 12px;
+    color: #68788a;
+}
 
 /* SECÇÕES */
 
-section { padding:60px 7%; }
-
-.section-title {
-    text-align:center;
-    margin-bottom:35px;
+section {
+    padding: 65px 7%;
 }
 
-.section-title h2 {
-    color:var(--azul);
-    font-size:30px;
-    margin-bottom:10px;
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-.section-title p { color:#64748b; }
+.titulo h2 {
+    color: var(--azul-escuro);
+    font-size: clamp(25px, 3vw, 34px);
+    margin-bottom: 8px;
+}
+
+.titulo p {
+    color: #718096;
+    font-size: 14px;
+}
 
 /* CATEGORIAS */
 
 .categorias {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .categoria {
-    background:white;
-    padding:25px 15px;
-    border-radius:13px;
-    text-align:center;
-    box-shadow:0 4px 15px #00000012;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #102b4810;
+    text-align: center;
+    transition: .3s;
 }
 
-.categoria:hover { transform:translateY(-5px); }
-
-.icone {
-    font-size:36px;
-    margin-bottom:12px;
+.categoria:hover {
+    transform: translateY(-6px);
 }
 
-.categoria h3 { color:var(--azul); }
+.categoria img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
 
-/* CARROSSEL */
+.categoria h3 {
+    padding: 17px 10px;
+    color: var(--azul-escuro);
+    font-size: 15px;
+}
 
-.area-carrossel {
-    position:relative;
-    max-width:1250px;
-    margin:auto;
+/* PRODUTOS E CARROSSEL */
+
+#produtos {
+    background:
+    linear-gradient(rgba(240, 247, 255, .94), rgba(240, 247, 255, .94)),
+    url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.carrossel-container {
+    position: relative;
+    overflow: hidden;
 }
 
 .carrossel {
-    display:flex;
-    gap:24px;
-    overflow-x:auto;
-    scroll-behavior:smooth;
-    scrollbar-width:none;
-    padding:12px 5px 25px;
-    scroll-snap-type:x mandatory;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 12px 4px 25px;
+    scrollbar-width: none;
 }
 
-.carrossel::-webkit-scrollbar { display:none; }
-
-.produto,.servico {
-    flex:0 0 285px;
-    background:white;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 5px 18px #00000017;
-    scroll-snap-align:start;
-    transition:.3s;
+.carrossel::-webkit-scrollbar {
+    display: none;
 }
 
-.produto:hover,.servico:hover {
-    transform:translateY(-5px);
+.produto {
+    flex: 0 0 245px;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #102b4815;
+    transition: .3s;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
 }
 
 .produto img {
-    width:100%;
-    height:195px;
-    object-fit:cover;
-    display:block;
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
 }
 
-.produto-info,.servico-info { padding:20px; }
-
-.produto h3,.servico h3 {
-    color:var(--azul);
-    margin-bottom:10px;
+.produto-info {
+    padding: 17px;
 }
 
-.produto p,.servico p {
-    color:#64748b;
-    font-size:14px;
-    line-height:1.6;
+.produto h3 {
+    color: var(--azul-escuro);
+    font-size: 15px;
+    margin-bottom: 8px;
 }
 
-.seta {
-    position:absolute;
-    top:43%;
-    z-index:5;
-    width:43px;
-    height:43px;
-    border:0;
-    border-radius:50%;
-    background:var(--azul);
-    color:white;
-    font-size:25px;
-    cursor:pointer;
+.produto p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.seta:hover { background:#1685d4; }
-.esquerda { left:-18px; }
-.direita { right:-18px; }
+.preco {
+    display: block;
+    margin-top: 12px;
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.controles button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: var(--azul);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.controles button:hover {
+    background: var(--azul-escuro);
+}
 
 /* SERVIÇOS */
 
-#servicos {
-    background:
-      linear-gradient(#e1eff2ed,#e1eff2ed),
-      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
-    background-size:cover;
-    background-position:center;
+.servicos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .servico {
-    padding:25px 20px;
-    min-height:185px;
+    background: white;
+    padding: 28px 22px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #102b4810;
+    border-bottom: 4px solid var(--azul);
+    transition: .3s;
 }
 
-.servico-icone {
-    font-size:35px;
-    margin-bottom:15px;
+.servico:hover {
+    transform: translateY(-5px);
+}
+
+.servico .icone {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.servico h3 {
+    color: var(--azul-escuro);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.servico p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 /* SOBRE */
 
 .sobre {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:35px;
-    align-items:center;
-}
-
-.sobre img {
-    width:100%;
-    height:320px;
-    object-fit:cover;
-    border-radius:15px;
+    background: var(--azul-escuro);
+    color: white;
+    text-align: center;
 }
 
 .sobre h2 {
-    color:var(--azul);
-    font-size:30px;
-    margin-bottom:18px;
+    font-size: 30px;
+    margin-bottom: 18px;
 }
 
 .sobre p {
-    color:#526174;
-    line-height:1.8;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+    color: #d9e7f5;
+    font-size: 14px;
 }
 
-/* CONTACTO */
+/* CONTACTOS */
 
-.contacto {
-    text-align:center;
-    color:white;
-    background:
-      linear-gradient(#051c39e8,#051c39ed),
-      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
-    background-size:cover;
-    background-position:center;
+.contactos {
+    background: white;
+    text-align: center;
 }
 
-.contacto h2 {
-    font-size:30px;
-    margin-bottom:15px;
+.contactos h2 {
+    color: var(--azul-escuro);
+    margin-bottom: 15px;
 }
 
-.contacto p {
-    line-height:1.7;
-    margin-bottom:25px;
+.contactos p {
+    color: #65758a;
+    font-size: 14px;
+    margin-bottom: 12px;
 }
 
 /* RODAPÉ */
 
 footer {
-    background:#06172c;
-    color:white;
-    text-align:center;
-    padding:25px 15px;
-    line-height:1.8;
+    background: #031a30;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 12px;
 }
 
-/* CHATBOT */
-
-.n8n-chat .chat-window {
-    border-radius:18px!important;
-    overflow:hidden!important;
-    box-shadow:0 10px 40px #0003!important;
+footer span {
+    color: var(--amarelo);
 }
 
-.n8n-chat .chat-message {
-    line-height:1.5!important;
-    font-size:14px!important;
+/* CHATBOT N8N */
+
+:root {
+    --chat--color-primary: #0756a5;
+    --chat--color-secondary: #0756a5;
+    --chat--header--background: #062b50;
+    --chat--header--color: #ffffff;
+    --chat--body--background: #f3f7fc;
+    --chat--message--user--background: #0756a5;
+    --chat--message--user--color: #ffffff;
+    --chat--message--bot--background: #ffffff;
+    --chat--message--bot--color: #263445;
+    --chat--window--width: 420px;
+    --chat--window--height: 620px;
+    --chat--border-radius: 16px;
+    --chat--font-family: 'Poppins', sans-serif;
 }
 
-.n8n-chat textarea {
-    font-size:15px!important;
-    border-radius:10px!important;
+.botao-limpar-chat {
+    background: #b42332;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+    flex-shrink: 0;
 }
 
-/* TELEMÓVEIS */
+.botao-limpar-chat:hover {
+    background: #861b27;
+}
 
-@media(max-width:768px) {
-    header { padding:15px 4%; }
-
-    .navbar {
-        justify-content:center;
-        text-align:center;
+@media (max-width: 600px) {
+    :root {
+        --chat--window--width: 100%;
+        --chat--window--height: 100%;
     }
 
-    nav { justify-content:center; gap:13px; }
+    .botao-limpar-chat {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .categorias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .topo {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
 
     .hero {
-        min-height:390px;
-        padding:60px 7%;
+        min-height: 440px;
+        padding: 55px 7%;
     }
 
-    section { padding:45px 5%; }
-
-    .sobre { grid-template-columns:1fr; }
-
-    .sobre img { height:240px; }
-
-    .produto,.servico { flex-basis:260px; }
-
-    .esquerda { left:-7px; }
-    .direita { right:-7px; }
-}
-
-@media(max-width:480px) {
-    :root {
-        --chat--window--width:calc(100vw - 24px);
-        --chat--window--height:70vh;
+    .hero p {
+        font-size: 14px;
     }
 
-    .logo { font-size:18px; }
+    section {
+        padding: 45px 5%;
+    }
 
-    nav a { font-size:12px; }
+    .categorias {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
 
-    .hero h1 { font-size:32px; }
+    .categoria img {
+        height: 120px;
+    }
 
-    .produto,.servico { flex-basis:82%; }
-}
+    .categoria h3 {
+        font-size: 12px;
+    }
 
-@media(prefers-reduced-motion:reduce) {
-    html,.carrossel { scroll-behavior:auto; }
+    .servicos {
+        grid-template-columns: 1fr;
+    }
+
+    .produto {
+        flex-basis: 220px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
 <header>
-    <div class="navbar">
-        <div class="logo">LOJA DE TECNOLOGIA <span>UÍGE</span></div>
+    <div class="topo">
+        <div class="logo">TECNO<span>UÍGE</span></div>
 
         <nav>
             <a href="#inicio">Início</a>
@@ -413,383 +548,423 @@ footer {
             <a href="#produtos">Produtos</a>
             <a href="#servicos">Serviços</a>
             <a href="#sobre">Sobre</a>
-            <a href="#contacto">Contacto</a>
-
-            <button class="btn-limpar" onclick="limparConversa()">
-                Limpar conversa
-            </button>
+            <a href="#contactos">Contactos</a>
         </nav>
     </div>
 </header>
 
+<!-- DESTAQUE -->
 <main>
-
 <section class="hero" id="inicio">
-    <div class="hero-content">
-        <h1>Tecnologia que aproxima você do futuro</h1>
+    <div class="hero-conteudo">
+        <h1>
+            O futuro da tecnologia está na
+            <span>Loja de Tecnologia Uíge</span>
+        </h1>
+
         <p>
-            Bem-vindo à Loja de Tecnologia Uíge.
-            Encontre equipamentos, acessórios e serviços tecnológicos
-            com atendimento rápido e personalizado.
+            Encontre equipamentos tecnológicos, acessórios e serviços
+            de informática. Estamos disponíveis para ajudar nas suas
+            necessidades tecnológicas.
         </p>
-        <a href="#produtos" class="btn">Explorar produtos</a>
+
+        <a href="#produtos" class="botao">Explorar produtos</a>
     </div>
 </section>
 
+<!-- BENEFÍCIOS -->
+<div class="beneficios">
+    <div class="beneficio">
+        <div class="icone">💻</div>
+        <h3>Produtos tecnológicos</h3>
+        <p>Equipamentos para diferentes necessidades.</p>
+    </div>
+
+    <div class="beneficio">
+        <div class="icone">🛠️</div>
+        <h3>Assistência técnica</h3>
+        <p>Serviços de suporte e manutenção.</p>
+    </div>
+
+    <div class="beneficio">
+        <div class="icone">🤖</div>
+        <h3>Atendimento inteligente</h3>
+        <p>Converse com o nosso assistente virtual.</p>
+    </div>
+</div>
+
+<!-- CATEGORIAS -->
 <section id="categorias">
-    <div class="section-title">
-        <h2>As nossas categorias</h2>
-        <p>Explore as principais áreas da nossa loja.</p>
+    <div class="titulo">
+        <h2>Nossas categorias</h2>
+        <p>Explore algumas das categorias tecnológicas.</p>
     </div>
 
     <div class="categorias">
         <div class="categoria">
-            <div class="icone">💻</div>
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" alt="Smartphones">
+            <h3>Smartphones</h3>
+        </div>
+
+        <div class="categoria">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" alt="Computadores">
             <h3>Computadores</h3>
         </div>
+
         <div class="categoria">
-            <div class="icone">📱</div>
-            <h3>Telemóveis</h3>
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" alt="Tablets">
+            <h3>Tablets</h3>
         </div>
+
         <div class="categoria">
-            <div class="icone">🎧</div>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Acessórios">
             <h3>Acessórios</h3>
         </div>
-        <div class="categoria">
-            <div class="icone">🖥️</div>
-            <h3>Informática</h3>
-        </div>
     </div>
 </section>
 
+<!-- PRODUTOS -->
 <section id="produtos">
-    <div class="section-title">
-        <h2>Os nossos produtos</h2>
-        <p>Conheça alguns equipamentos tecnológicos.</p>
+    <div class="titulo">
+        <h2>Produtos em destaque</h2>
+        <p>Alguns exemplos de equipamentos tecnológicos.</p>
     </div>
 
-    <div class="area-carrossel">
-        <button class="seta esquerda"
-          onclick="moverCarrossel('carrossel-produtos',-1)"
-          aria-label="Produtos anteriores">‹</button>
-
-        <div class="carrossel" id="carrossel-produtos">
+    <div class="carrossel-container">
+        <div class="carrossel" id="carrosselProdutos">
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Computador portátil">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" alt="Smartphone">
                 <div class="produto-info">
-                    <h3>Computadores portáteis</h3>
-                    <p>Equipamentos para estudo, trabalho e entretenimento.</p>
+                    <h3>Smartphone</h3>
+                    <p>Telemóvel para comunicação, aplicações e entretenimento.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Telemóvel">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" alt="Computador portátil">
                 <div class="produto-info">
-                    <h3>Telemóveis</h3>
-                    <p>Smartphones para comunicação e produtividade.</p>
+                    <h3>Computador portátil</h3>
+                    <p>Equipamento para trabalho, estudo e produtividade.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Auscultadores">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85" alt="Tablet">
+                <div class="produto-info">
+                    <h3>Tablet</h3>
+                    <p>Dispositivo para leitura, estudo e multimédia.</p>
+                    <span class="preco">Preço sob consulta</span>
+                </div>
+            </article>
+
+            <article class="produto">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Auscultadores">
                 <div class="produto-info">
                     <h3>Auscultadores</h3>
-                    <p>Som de qualidade para música e chamadas.</p>
+                    <p>Acessório para ouvir música e participar em chamadas.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" alt="Relógio inteligente">
                 <div class="produto-info">
-                    <h3>Teclados</h3>
-                    <p>Teclados para escritório e utilização diária.</p>
+                    <h3>Relógio inteligente</h3>
+                    <p>Dispositivo inteligente para o dia a dia.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80" alt="Rato de computador">
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=85" alt="Rato">
                 <div class="produto-info">
-                    <h3>Ratos</h3>
-                    <p>Acessórios para melhorar a sua experiência.</p>
+                    <h3>Rato informático</h3>
+                    <p>Acessório para computadores e portáteis.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=80" alt="Smartphone">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85" alt="Teclado">
                 <div class="produto-info">
-                    <h3>Smartphones modernos</h3>
-                    <p>Equipamentos para diferentes necessidades.</p>
+                    <h3>Teclado</h3>
+                    <p>Equipamento para digitação e produtividade.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Relógio inteligente">
+                <img src="https://images.unsplash.com/photo-1609592806596-b43bada2f6b5?auto=format&fit=crop&w=700&q=85" alt="Câmara">
                 <div class="produto-info">
-                    <h3>Relógios inteligentes</h3>
-                    <p>Tecnologia prática para o dia a dia.</p>
+                    <h3>Câmara digital</h3>
+                    <p>Equipamento para fotografia e criação de conteúdo.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Coluna de som">
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=85" alt="Telemóvel">
                 <div class="produto-info">
-                    <h3>Colunas de som</h3>
-                    <p>Som para casa, escritório e lazer.</p>
+                    <h3>Telemóvel moderno</h3>
+                    <p>Equipamento para comunicação e aplicações.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=80" alt="Auscultadores sem fios">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=85" alt="Auscultadores sem fios">
                 <div class="produto-info">
                     <h3>Auscultadores sem fios</h3>
-                    <p>Liberdade e conforto na utilização.</p>
+                    <p>Áudio sem fios para o quotidiano.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80" alt="Computador">
+                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=85" alt="Portátil">
                 <div class="produto-info">
-                    <h3>Computadores de mesa</h3>
-                    <p>Soluções para trabalho e produtividade.</p>
+                    <h3>Portátil profissional</h3>
+                    <p>Computador para tarefas profissionais e académicas.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
             <article class="produto">
-                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Câmara fotográfica">
+                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=700&q=85" alt="Computador">
                 <div class="produto-info">
-                    <h3>Câmaras fotográficas</h3>
-                    <p>Equipamentos para registar bons momentos.</p>
-                </div>
-            </article>
-
-            <article class="produto">
-                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80" alt="Monitor">
-                <div class="produto-info">
-                    <h3>Monitores</h3>
-                    <p>Ecrãs para computadores e ambientes de trabalho.</p>
+                    <h3>Computador de alto desempenho</h3>
+                    <p>Equipamento para diferentes tarefas digitais.</p>
+                    <span class="preco">Preço sob consulta</span>
                 </div>
             </article>
 
         </div>
+    </div>
 
-        <button class="seta direita"
-          onclick="moverCarrossel('carrossel-produtos',1)"
-          aria-label="Próximos produtos">›</button>
+    <div class="controles">
+        <button type="button" onclick="moverCarrossel(-1)" aria-label="Produtos anteriores">‹</button>
+        <button type="button" onclick="moverCarrossel(1)" aria-label="Próximos produtos">›</button>
     </div>
 </section>
 
+<!-- SERVIÇOS -->
 <section id="servicos">
-    <div class="section-title">
+    <div class="titulo">
         <h2>Os nossos serviços</h2>
-        <p>Assistência e soluções para os seus equipamentos.</p>
+        <p>Conheça alguns serviços de apoio tecnológico.</p>
     </div>
 
-    <div class="area-carrossel">
-        <button class="seta esquerda"
-          onclick="moverCarrossel('carrossel-servicos',-1)"
-          aria-label="Serviços anteriores">‹</button>
-
-        <div class="carrossel" id="carrossel-servicos">
-
-            <article class="servico">
-                <div class="servico-icone">🔧</div>
-                <div class="servico-info">
-                    <h3>Reparação de computadores</h3>
-                    <p>Diagnóstico e assistência técnica de computadores.</p>
-                </div>
-            </article>
-
-            <article class="servico">
-                <div class="servico-icone">📲</div>
-                <div class="servico-info">
-                    <h3>Reparação de telemóveis</h3>
-                    <p>Assistência para equipamentos móveis.</p>
-                </div>
-            </article>
-
-            <article class="servico">
-                <div class="servico-icone">💿</div>
-                <div class="servico-info">
-                    <h3>Instalação de programas</h3>
-                    <p>Instalação e configuração de software.</p>
-                </div>
-            </article>
-
-            <article class="servico">
-                <div class="servico-icone">🛡️</div>
-                <div class="servico-info">
-                    <h3>Manutenção preventiva</h3>
-                    <p>Cuidados técnicos para os seus equipamentos.</p>
-                </div>
-            </article>
-
-            <article class="servico">
-                <div class="servico-icone">🌐</div>
-                <div class="servico-info">
-                    <h3>Configuração de redes</h3>
-                    <p>Apoio na configuração de redes e ligações.</p>
-                </div>
-            </article>
-
-            <article class="servico">
-                <div class="servico-icone">💡</div>
-                <div class="servico-info">
-                    <h3>Consultoria tecnológica</h3>
-                    <p>Orientação na escolha de equipamentos e soluções.</p>
-                </div>
-            </article>
-
+    <div class="servicos">
+        <div class="servico">
+            <div class="icone">🔧</div>
+            <h3>Manutenção informática</h3>
+            <p>Apoio na manutenção e resolução de problemas em equipamentos informáticos.</p>
         </div>
 
-        <button class="seta direita"
-          onclick="moverCarrossel('carrossel-servicos',1)"
-          aria-label="Próximos serviços">›</button>
+        <div class="servico">
+            <div class="icone">💿</div>
+            <h3>Instalação de software</h3>
+            <p>Instalação e configuração de programas e sistemas informáticos.</p>
+        </div>
+
+        <div class="servico">
+            <div class="icone">🌐</div>
+            <h3>Suporte técnico</h3>
+            <p>Orientação e assistência para questões relacionadas com tecnologia.</p>
+        </div>
+
+        <div class="servico">
+            <div class="icone">🖥️</div>
+            <h3>Configuração de computadores</h3>
+            <p>Apoio na configuração inicial e organização de equipamentos.</p>
+        </div>
+
+        <div class="servico">
+            <div class="icone">📱</div>
+            <h3>Assistência a dispositivos</h3>
+            <p>Orientação para utilização e configuração de dispositivos tecnológicos.</p>
+        </div>
+
+        <div class="servico">
+            <div class="icone">📚</div>
+            <h3>Orientação tecnológica</h3>
+            <p>Informações para ajudar os clientes a escolherem soluções adequadas.</p>
+        </div>
     </div>
 </section>
 
-<section id="sobre">
-    <div class="sobre">
-        <div>
-            <h2>Sobre a Loja de Tecnologia Uíge</h2>
-            <p>
-                A Loja de Tecnologia Uíge é um projecto académico
-                que apresenta uma solução de atendimento tecnológico.
-                O objectivo é facilitar o acesso a informações sobre
-                produtos, serviços e assistência técnica.
-            </p>
-            <br>
-            <p>
-                Através do nosso chatbot inteligente, os visitantes
-                podem colocar questões e obter respostas de forma
-                simples e rápida.
-            </p>
-        </div>
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+    <h2>Sobre a Loja de Tecnologia Uíge</h2>
 
-        <img
-          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80"
-          alt="Espaço tecnológico">
-    </div>
-</section>
-
-<section class="contacto" id="contacto">
-    <h2>Precisa de ajuda?</h2>
     <p>
-        Utilize o nosso assistente virtual para esclarecer dúvidas
-        sobre produtos, serviços e informações da loja.
+        A Loja de Tecnologia Uíge é um projecto académico que apresenta
+        uma plataforma digital de atendimento ao cliente no sector
+        tecnológico. A solução integra um agente inteligente conversacional
+        desenvolvido com n8n e inteligência artificial, com o objectivo
+        de facilitar o acesso a informações sobre produtos, serviços,
+        preços e perguntas frequentes.
     </p>
-    <a href="#inicio" class="btn">Voltar ao início</a>
 </section>
 
+<!-- CONTACTOS -->
+<section class="contactos" id="contactos">
+    <h2>Entre em contacto</h2>
+
+    <p>Estamos disponíveis para esclarecer as suas dúvidas.</p>
+    <p>📍 Província do Uíge, Angola</p>
+    <p>🤖 Utilize o chatbot no canto inferior direito para obter atendimento.</p>
+
+    <a href="#inicio" class="botao">Voltar ao início</a>
+</section>
 </main>
 
+<!-- RODAPÉ -->
 <footer>
-    <p><strong>Loja de Tecnologia Uíge</strong></p>
-    <p>Atendimento inteligente e soluções tecnológicas.</p>
-    <p>Projecto académico — Inteligência Artificial I</p>
-    <p>© 2026 Loja de Tecnologia Uíge. Todos os direitos reservados.</p>
+    <p>
+        © 2026 <span>Loja de Tecnologia Uíge</span>.
+        Projecto académico de Inteligência Artificial I.
+    </p>
 </footer>
 
+<!-- CARROSSEL AUTOMÁTICO -->
 <script>
-/* LIMPAR A CONVERSA DO CHATBOT */
+const carrossel = document.getElementById('carrosselProdutos');
 
-function limparConversa() {
-    localStorage.removeItem('n8n-chat/sessionId');
-    location.reload();
+function moverCarrossel(direcao) {
+    carrossel.scrollBy({
+        left: direcao * 280,
+        behavior: 'smooth'
+    });
 }
 
-/* SETAS DOS CARROSSÉIS */
-
-function moverCarrossel(id,direcao) {
-    const carrossel=document.getElementById(id);
-    const cartao=carrossel.querySelector('.produto,.servico');
-
-    if(!cartao) return;
-
-    const largura=cartao.getBoundingClientRect().width+24;
-    const limite=carrossel.scrollWidth-carrossel.clientWidth;
-
-    if(direcao>0 && carrossel.scrollLeft>=limite-5) {
-        carrossel.scrollTo({left:0,behavior:'smooth'});
-    } else if(direcao<0 && carrossel.scrollLeft<=5) {
-        carrossel.scrollTo({left:limite,behavior:'smooth'});
-    } else {
-        carrossel.scrollBy({
-            left:direcao*largura,
-            behavior:'smooth'
+// Movimento automático
+let intervaloCarrossel = setInterval(() => {
+    if (
+        carrossel.scrollLeft + carrossel.clientWidth
+        >= carrossel.scrollWidth - 5
+    ) {
+        carrossel.scrollTo({
+            left: 0,
+            behavior: 'smooth'
         });
+    } else {
+        moverCarrossel(1);
     }
-}
+}, 3500);
 
-/* CARROSSEL AUTOMÁTICO */
+// Pausar quando o visitante passa o rato
+carrossel.addEventListener('mouseenter', () => {
+    clearInterval(intervaloCarrossel);
+});
 
-document.querySelectorAll('.carrossel').forEach(carrossel=>{
-    let intervalo;
+carrossel.addEventListener('mouseleave', () => {
+    clearInterval(intervaloCarrossel);
 
-    function parar() {
-        clearInterval(intervalo);
-    }
-
-    function iniciar() {
-        parar();
-
-        intervalo=setInterval(()=>{
-            if(document.hidden) return;
-
-            const limite=carrossel.scrollWidth-carrossel.clientWidth;
-            const cartao=carrossel.querySelector('.produto,.servico');
-
-            if(!cartao || limite<=5) return;
-
-            if(carrossel.scrollLeft>=limite-5) {
-                carrossel.scrollTo({left:0,behavior:'smooth'});
-            } else {
-                carrossel.scrollBy({
-                    left:cartao.getBoundingClientRect().width+24,
-                    behavior:'smooth'
-                });
-            }
-        },3500);
-    }
-
-    carrossel.addEventListener('mouseenter',parar);
-    carrossel.addEventListener('mouseleave',iniciar);
-    carrossel.addEventListener('touchstart',parar);
-    carrossel.addEventListener('touchend',iniciar);
-    carrossel.addEventListener('focusin',parar);
-    carrossel.addEventListener('focusout',iniciar);
-
-    iniciar();
+    intervaloCarrossel = setInterval(() => {
+        if (
+            carrossel.scrollLeft + carrossel.clientWidth
+            >= carrossel.scrollWidth - 5
+        ) {
+            carrossel.scrollTo({
+                left: 0,
+                behavior: 'smooth'
+            });
+        } else {
+            moverCarrossel(1);
+        }
+    }, 3500);
 });
 </script>
 
-<!-- CHATBOT N8N -->
-
+<!-- CHATBOT -->
 <script type="module">
-import { createChat } from
-'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.4.2/dist/chat.bundle.es.js';
 
 createChat({
-    webhookUrl:'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
+    webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
 
-    mode:'window',
-    defaultLanguage:'pt',
-    showWelcomeScreen:false,
+    mode: 'window',
 
-    initialMessages:[
-        'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
-        'Sou o assistente virtual. Como posso ajudar?'
+    showWindowCloseButton: true,
+
+    defaultLanguage: 'pt-BR',
+
+    loadPreviousSession: true,
+
+    initialMessages: [
+        'Olá! 👋 Bem-vindo à Loja de Tecnologia Uíge.',
+        'Sou o assistente virtual. Posso ajudar com informações sobre produtos, serviços e preços. Como posso ajudar?'
     ],
 
-    i18n:{
-        pt:{
-            title:'Loja de Tecnologia Uíge',
-            subtitle:'Atendimento virtual',
-            inputPlaceholder:'Escreva a sua pergunta...',
-            getStarted:'Nova conversa'
+    i18n: {
+        'pt-BR': {
+            title: 'Assistente Virtual',
+            subtitle: 'Loja de Tecnologia Uíge',
+            inputPlaceholder: 'Escreva a sua pergunta...',
+            getStarted: 'Iniciar conversa',
+            closeButtonTooltip: 'Fechar conversa'
         }
     }
 });
+</script>
+
+<!-- BOTÃO LIMPAR CONVERSA DENTRO DO CHATBOT -->
+<script>
+(function () {
+    function adicionarBotaoLimpar() {
+        const cabecalho = document.querySelector('.chat-header');
+
+        if (!cabecalho) {
+            return;
+        }
+
+        if (cabecalho.querySelector('.botao-limpar-chat')) {
+            return;
+        }
+
+        const botao = document.createElement('button');
+
+        botao.type = 'button';
+        botao.className = 'botao-limpar-chat';
+        botao.textContent = 'Limpar conversa';
+        botao.title = 'Começar uma nova conversa';
+
+        botao.addEventListener('click', function () {
+            const confirmar = window.confirm(
+                'Pretende limpar esta conversa e começar outra?'
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+            try {
+                localStorage.removeItem('n8n-chat/sessionId');
+            } catch (erro) {
+                console.error('Não foi possível limpar a sessão:', erro);
+            }
+
+            window.location.reload();
+        });
+
+        cabecalho.appendChild(botao);
+    }
+
+    const observador = new MutationObserver(function () {
+        adicionarBotaoLimpar();
+    });
+
+    observador.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    adicionarBotaoLimpar();
+})();
 </script>
 
 </body>
