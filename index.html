@@ -454,13 +454,45 @@
     href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
     rel="stylesheet"
 />
-
 <style>
     :root {
         --chat--color-primary: #123c69;
         --chat--color-primary-shade-50: #0d3157;
-        --chat--window--width: 360px;
-        --chat--window--height: 500px;
+        --chat--color-primary-shade-100: #092746;
+
+        --chat--window--width: 420px;
+        --chat--window--height: 620px;
+
+        --chat--border-radius: 16px;
+        --chat--message--border-radius: 12px;
+        --chat--window--border-radius: 18px;
+    }
+
+    /* Melhorar a janela do chatbot */
+    .n8n-chat .chat-window {
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.20) !important;
+    }
+
+    /* Melhorar as mensagens */
+    .n8n-chat .chat-message {
+        line-height: 1.5 !important;
+        font-size: 14px !important;
+    }
+
+    /* Melhorar a área de escrita */
+    .n8n-chat textarea {
+        font-size: 15px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Adaptação para telemóveis */
+    @media (max-width: 480px) {
+        :root {
+            --chat--window--width: calc(100vw - 24px);
+            --chat--window--height: 70vh;
+        }
     }
 </style>
 
