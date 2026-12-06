@@ -10,459 +10,393 @@
 
 <style>
 :root {
-    --azul: #123c69;
-    --azul-escuro: #071d38;
-    --azul-claro: #eaf3fc;
-    --branco: #ffffff;
-    --cinza: #f4f7fb;
-
-    --chat--color-primary: #123c69;
-    --chat--color-primary-shade-50: #0d3157;
-    --chat--color-primary-shade-100: #092746;
-    --chat--window--width: 420px;
-    --chat--window--height: 620px;
-    --chat--border-radius: 16px;
+    --azul:#123c69;
+    --azul-escuro:#071d38;
+    --azul-claro:#eaf3fc;
+    --chat--color-primary:#123c69;
+    --chat--color-primary-shade-50:#0d3157;
+    --chat--color-primary-shade-100:#092746;
+    --chat--window--width:420px;
+    --chat--window--height:620px;
+    --chat--border-radius:16px;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: #243247;
+    font-family:Arial, sans-serif;
+    color:#243247;
     background:
-        linear-gradient(rgba(245,248,252,.94), rgba(245,248,252,.94)),
-        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+      linear-gradient(rgba(245,248,252,.93),rgba(245,248,252,.93)),
+      url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
 }
 
 /* CABEÇALHO */
 
 header {
     background:
-        linear-gradient(rgba(5,25,55,.90), rgba(10,55,100,.92)),
-        url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80");
-    background-size: cover;
-    background-position: center;
-    color: white;
-    padding: 18px 7%;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 3px 15px rgba(0,0,0,.18);
+      linear-gradient(rgba(5,25,55,.92),rgba(10,55,100,.93)),
+      url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    padding:17px 6%;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 15px #0003;
 }
 
 .navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: bold;
+    font-size:21px;
+    font-weight:bold;
 }
 
-.logo span {
-    color: #55c5ff;
-}
+.logo span { color:#55c5ff; }
 
 nav {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 14px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
 }
 
-nav a:hover {
-    color: #55c5ff;
+nav a:hover { color:#55c5ff; }
+
+.btn-limpar {
+    border:1px solid #ffcccc;
+    background:#a92c36;
+    color:white;
+    padding:10px 14px;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
 }
+
+.btn-limpar:hover { background:#7d1822; }
 
 /* DESTAQUE */
 
 .hero {
-    min-height: 440px;
-    padding: 90px 8%;
-    display: flex;
-    align-items: center;
+    min-height:440px;
+    padding:85px 8%;
+    display:flex;
+    align-items:center;
+    color:white;
     background:
-        linear-gradient(90deg, rgba(4,22,48,.91), rgba(4,22,48,.45)),
-        url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=85");
-    background-size: cover;
-    background-position: center;
-    color: white;
+      linear-gradient(90deg,#041630e8,#04163066),
+      url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=85");
+    background-size:cover;
+    background-position:center;
 }
 
-.hero-content {
-    max-width: 650px;
-}
+.hero-content { max-width:650px; }
 
 .hero h1 {
-    font-size: clamp(32px, 5vw, 52px);
-    margin-bottom: 20px;
-    line-height: 1.15;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.15;
+    margin-bottom:20px;
 }
 
 .hero p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 28px;
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:28px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 14px 25px;
-    background: #1685d4;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: .3s;
+    display:inline-block;
+    padding:14px 25px;
+    background:#1685d4;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
 }
 
-.btn:hover {
-    background: #0b5b9b;
-    transform: translateY(-2px);
-}
+.btn:hover { background:#0b5b9b; }
 
 /* SECÇÕES */
 
-section {
-    padding: 65px 7%;
-}
+section { padding:60px 7%; }
 
 .section-title {
-    text-align: center;
-    margin-bottom: 35px;
+    text-align:center;
+    margin-bottom:35px;
 }
 
 .section-title h2 {
-    color: var(--azul);
-    font-size: 30px;
-    margin-bottom: 10px;
+    color:var(--azul);
+    font-size:30px;
+    margin-bottom:10px;
 }
 
-.section-title p {
-    color: #64748b;
-}
+.section-title p { color:#64748b; }
 
 /* CATEGORIAS */
 
 .categorias {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
 }
 
 .categoria {
-    background: white;
-    padding: 25px 15px;
-    border-radius: 13px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,.07);
-    transition: .3s;
+    background:white;
+    padding:25px 15px;
+    border-radius:13px;
+    text-align:center;
+    box-shadow:0 4px 15px #00000012;
 }
 
-.categoria:hover {
-    transform: translateY(-5px);
+.categoria:hover { transform:translateY(-5px); }
+
+.icone {
+    font-size:36px;
+    margin-bottom:12px;
 }
 
-.categoria .icone {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.categoria h3 {
-    color: var(--azul);
-}
+.categoria h3 { color:var(--azul); }
 
 /* CARROSSEL */
 
 .area-carrossel {
-    position: relative;
-    max-width: 1250px;
-    margin: auto;
+    position:relative;
+    max-width:1250px;
+    margin:auto;
 }
 
 .carrossel {
-    display: flex;
-    gap: 24px;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    padding: 12px 5px 25px;
-    scroll-snap-type: x mandatory;
+    display:flex;
+    gap:24px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    padding:12px 5px 25px;
+    scroll-snap-type:x mandatory;
 }
 
-.carrossel::-webkit-scrollbar {
-    display: none;
+.carrossel::-webkit-scrollbar { display:none; }
+
+.produto,.servico {
+    flex:0 0 285px;
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 5px 18px #00000017;
+    scroll-snap-align:start;
+    transition:.3s;
 }
 
-.produto,
-.servico {
-    flex: 0 0 285px;
-    background: white;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px rgba(0,0,0,.09);
-    scroll-snap-align: start;
-    transition: .3s;
-}
-
-.produto:hover,
-.servico:hover {
-    transform: translateY(-5px);
+.produto:hover,.servico:hover {
+    transform:translateY(-5px);
 }
 
 .produto img {
-    width: 100%;
-    height: 195px;
-    object-fit: cover;
-    display: block;
+    width:100%;
+    height:195px;
+    object-fit:cover;
+    display:block;
 }
 
-.produto-info,
-.servico-info {
-    padding: 20px;
+.produto-info,.servico-info { padding:20px; }
+
+.produto h3,.servico h3 {
+    color:var(--azul);
+    margin-bottom:10px;
 }
 
-.produto h3,
-.servico h3 {
-    color: var(--azul);
-    margin-bottom: 10px;
-}
-
-.produto p,
-.servico p {
-    color: #64748b;
-    line-height: 1.5;
-    font-size: 14px;
-}
-
-.preco {
-    display: inline-block;
-    margin-top: 12px;
-    color: #087b49;
-    font-weight: bold;
+.produto p,.servico p {
+    color:#64748b;
+    font-size:14px;
+    line-height:1.6;
 }
 
 .seta {
-    position: absolute;
-    top: 43%;
-    z-index: 5;
-    border: none;
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    background: var(--azul);
-    color: white;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+    position:absolute;
+    top:43%;
+    z-index:5;
+    width:43px;
+    height:43px;
+    border:0;
+    border-radius:50%;
+    background:var(--azul);
+    color:white;
+    font-size:25px;
+    cursor:pointer;
 }
 
-.seta:hover {
-    background: #1685d4;
-}
-
-.seta.esquerda {
-    left: -20px;
-}
-
-.seta.direita {
-    right: -20px;
-}
+.seta:hover { background:#1685d4; }
+.esquerda { left:-18px; }
+.direita { right:-18px; }
 
 /* SERVIÇOS */
 
 #servicos {
     background:
-        linear-gradient(rgba(225,239,252,.94), rgba(225,239,252,.94)),
-        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
-    background-size: cover;
-    background-position: center;
+      linear-gradient(#e1eff2ed,#e1eff2ed),
+      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
 }
 
 .servico {
-    padding: 28px 22px;
-    min-height: 185px;
+    padding:25px 20px;
+    min-height:185px;
 }
 
 .servico-icone {
-    font-size: 35px;
-    margin-bottom: 15px;
+    font-size:35px;
+    margin-bottom:15px;
 }
 
 /* SOBRE */
 
 .sobre {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center;
 }
 
 .sobre img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 15px;
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:15px;
 }
 
 .sobre h2 {
-    color: var(--azul);
-    margin-bottom: 18px;
-    font-size: 30px;
+    color:var(--azul);
+    font-size:30px;
+    margin-bottom:18px;
 }
 
 .sobre p {
-    line-height: 1.8;
-    color: #526174;
+    color:#526174;
+    line-height:1.8;
 }
 
 /* CONTACTO */
 
 .contacto {
-    text-align: center;
-    color: white;
+    text-align:center;
+    color:white;
     background:
-        linear-gradient(rgba(5,28,57,.91), rgba(5,28,57,.94)),
-        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
-    background-size: cover;
-    background-position: center;
+      linear-gradient(#051c39e8,#051c39ed),
+      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
 }
 
 .contacto h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
+    font-size:30px;
+    margin-bottom:15px;
 }
 
 .contacto p {
-    margin-bottom: 25px;
-    line-height: 1.7;
+    line-height:1.7;
+    margin-bottom:25px;
 }
 
 /* RODAPÉ */
 
 footer {
-    background: #06172c;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    line-height: 1.8;
+    background:#06172c;
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+    line-height:1.8;
 }
 
 /* CHATBOT */
 
 .n8n-chat .chat-window {
-    border-radius: 18px !important;
-    overflow: hidden !important;
-    box-shadow: 0 10px 40px rgba(0,0,0,.20) !important;
+    border-radius:18px!important;
+    overflow:hidden!important;
+    box-shadow:0 10px 40px #0003!important;
 }
 
 .n8n-chat .chat-message {
-    line-height: 1.5 !important;
-    font-size: 14px !important;
+    line-height:1.5!important;
+    font-size:14px!important;
 }
 
 .n8n-chat textarea {
-    font-size: 15px !important;
-    border-radius: 10px !important;
+    font-size:15px!important;
+    border-radius:10px!important;
 }
 
-/* RESPONSIVIDADE */
+/* TELEMÓVEIS */
 
-@media (max-width: 768px) {
-    header {
-        padding: 15px 5%;
-    }
+@media(max-width:768px) {
+    header { padding:15px 4%; }
 
     .navbar {
-        justify-content: center;
-        text-align: center;
+        justify-content:center;
+        text-align:center;
     }
 
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
+    nav { justify-content:center; gap:13px; }
 
     .hero {
-        min-height: 390px;
-        padding: 65px 7%;
+        min-height:390px;
+        padding:60px 7%;
     }
 
-    section {
-        padding: 45px 5%;
-    }
+    section { padding:45px 5%; }
 
-    .sobre {
-        grid-template-columns: 1fr;
-    }
+    .sobre { grid-template-columns:1fr; }
 
-    .sobre img {
-        height: 240px;
-    }
+    .sobre img { height:240px; }
 
-    .produto,
-    .servico {
-        flex-basis: 260px;
-    }
+    .produto,.servico { flex-basis:260px; }
 
-    .seta.esquerda {
-        left: -8px;
-    }
-
-    .seta.direita {
-        right: -8px;
-    }
+    .esquerda { left:-7px; }
+    .direita { right:-7px; }
 }
 
-@media (max-width: 480px) {
+@media(max-width:480px) {
     :root {
-        --chat--window--width: calc(100vw - 24px);
-        --chat--window--height: 70vh;
+        --chat--window--width:calc(100vw - 24px);
+        --chat--window--height:70vh;
     }
 
-    .logo {
-        font-size: 19px;
-    }
+    .logo { font-size:18px; }
 
-    nav a {
-        font-size: 13px;
-    }
+    nav a { font-size:12px; }
 
-    .hero h1 {
-        font-size: 32px;
-    }
+    .hero h1 { font-size:32px; }
 
-    .produto,
-    .servico {
-        flex-basis: 82%;
-    }
+    .produto,.servico { flex-basis:82%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html, .carrossel {
-        scroll-behavior: auto;
-    }
+@media(prefers-reduced-motion:reduce) {
+    html,.carrossel { scroll-behavior:auto; }
 }
 </style>
 </head>
@@ -472,6 +406,7 @@ footer {
 <header>
     <div class="navbar">
         <div class="logo">LOJA DE TECNOLOGIA <span>UÍGE</span></div>
+
         <nav>
             <a href="#inicio">Início</a>
             <a href="#categorias">Categorias</a>
@@ -479,13 +414,16 @@ footer {
             <a href="#servicos">Serviços</a>
             <a href="#sobre">Sobre</a>
             <a href="#contacto">Contacto</a>
+
+            <button class="btn-limpar" onclick="limparConversa()">
+                Limpar conversa
+            </button>
         </nav>
     </div>
 </header>
 
 <main>
 
-<!-- DESTAQUE -->
 <section class="hero" id="inicio">
     <div class="hero-content">
         <h1>Tecnologia que aproxima você do futuro</h1>
@@ -498,7 +436,6 @@ footer {
     </div>
 </section>
 
-<!-- CATEGORIAS -->
 <section id="categorias">
     <div class="section-title">
         <h2>As nossas categorias</h2>
@@ -525,7 +462,6 @@ footer {
     </div>
 </section>
 
-<!-- PRODUTOS -->
 <section id="produtos">
     <div class="section-title">
         <h2>Os nossos produtos</h2>
@@ -533,7 +469,9 @@ footer {
     </div>
 
     <div class="area-carrossel">
-        <button class="seta esquerda" onclick="moverCarrossel('carrossel-produtos', -1)" aria-label="Produtos anteriores">‹</button>
+        <button class="seta esquerda"
+          onclick="moverCarrossel('carrossel-produtos',-1)"
+          aria-label="Produtos anteriores">‹</button>
 
         <div class="carrossel" id="carrossel-produtos">
 
@@ -589,7 +527,7 @@ footer {
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Relógio inteligente">
                 <div class="produto-info">
                     <h3>Relógios inteligentes</h3>
-                    <p>Tecnologia prática para o seu dia a dia.</p>
+                    <p>Tecnologia prática para o dia a dia.</p>
                 </div>
             </article>
 
@@ -635,11 +573,12 @@ footer {
 
         </div>
 
-        <button class="seta direita" onclick="moverCarrossel('carrossel-produtos', 1)" aria-label="Próximos produtos">›</button>
+        <button class="seta direita"
+          onclick="moverCarrossel('carrossel-produtos',1)"
+          aria-label="Próximos produtos">›</button>
     </div>
 </section>
 
-<!-- SERVIÇOS -->
 <section id="servicos">
     <div class="section-title">
         <h2>Os nossos serviços</h2>
@@ -647,7 +586,9 @@ footer {
     </div>
 
     <div class="area-carrossel">
-        <button class="seta esquerda" onclick="moverCarrossel('carrossel-servicos', -1)" aria-label="Serviços anteriores">‹</button>
+        <button class="seta esquerda"
+          onclick="moverCarrossel('carrossel-servicos',-1)"
+          aria-label="Serviços anteriores">‹</button>
 
         <div class="carrossel" id="carrossel-servicos">
 
@@ -701,18 +642,19 @@ footer {
 
         </div>
 
-        <button class="seta direita" onclick="moverCarrossel('carrossel-servicos', 1)" aria-label="Próximos serviços">›</button>
+        <button class="seta direita"
+          onclick="moverCarrossel('carrossel-servicos',1)"
+          aria-label="Próximos serviços">›</button>
     </div>
 </section>
 
-<!-- SOBRE -->
 <section id="sobre">
     <div class="sobre">
         <div>
             <h2>Sobre a Loja de Tecnologia Uíge</h2>
             <p>
-                A Loja de Tecnologia Uíge é um projecto académico que
-                apresenta uma solução de atendimento tecnológico.
+                A Loja de Tecnologia Uíge é um projecto académico
+                que apresenta uma solução de atendimento tecnológico.
                 O objectivo é facilitar o acesso a informações sobre
                 produtos, serviços e assistência técnica.
             </p>
@@ -724,11 +666,12 @@ footer {
             </p>
         </div>
 
-        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80" alt="Espaço tecnológico">
+        <img
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80"
+          alt="Espaço tecnológico">
     </div>
 </section>
 
-<!-- CONTACTO -->
 <section class="contacto" id="contacto">
     <h2>Precisa de ajuda?</h2>
     <p>
@@ -748,90 +691,102 @@ footer {
 </footer>
 
 <script>
-/* MOVIMENTAÇÃO DOS CARROSSÉIS */
+/* LIMPAR A CONVERSA DO CHATBOT */
 
-function moverCarrossel(id, direcao) {
-    const carrossel = document.getElementById(id);
-    const cartao = carrossel.querySelector('.produto, .servico');
+function limparConversa() {
+    localStorage.removeItem('n8n-chat/sessionId');
+    location.reload();
+}
 
-    if (!cartao) return;
+/* SETAS DOS CARROSSÉIS */
 
-    const largura = cartao.getBoundingClientRect().width + 24;
-    const limite = carrossel.scrollWidth - carrossel.clientWidth;
+function moverCarrossel(id,direcao) {
+    const carrossel=document.getElementById(id);
+    const cartao=carrossel.querySelector('.produto,.servico');
 
-    if (direcao > 0 && carrossel.scrollLeft >= limite - 5) {
-        carrossel.scrollTo({ left: 0, behavior: 'smooth' });
-    } else if (direcao < 0 && carrossel.scrollLeft <= 5) {
-        carrossel.scrollTo({ left: limite, behavior: 'smooth' });
+    if(!cartao) return;
+
+    const largura=cartao.getBoundingClientRect().width+24;
+    const limite=carrossel.scrollWidth-carrossel.clientWidth;
+
+    if(direcao>0 && carrossel.scrollLeft>=limite-5) {
+        carrossel.scrollTo({left:0,behavior:'smooth'});
+    } else if(direcao<0 && carrossel.scrollLeft<=5) {
+        carrossel.scrollTo({left:limite,behavior:'smooth'});
     } else {
         carrossel.scrollBy({
-            left: direcao * largura,
-            behavior: 'smooth'
+            left:direcao*largura,
+            behavior:'smooth'
         });
     }
 }
 
 /* CARROSSEL AUTOMÁTICO */
 
-document.querySelectorAll('.carrossel').forEach((carrossel) => {
+document.querySelectorAll('.carrossel').forEach(carrossel=>{
     let intervalo;
 
-    function pararAutomatico() {
+    function parar() {
         clearInterval(intervalo);
     }
 
-    function iniciarAutomatico() {
-        pararAutomatico();
+    function iniciar() {
+        parar();
 
-        intervalo = setInterval(() => {
-            if (document.hidden) return;
+        intervalo=setInterval(()=>{
+            if(document.hidden) return;
 
-            const limite = carrossel.scrollWidth - carrossel.clientWidth;
-            const cartao = carrossel.querySelector('.produto, .servico');
+            const limite=carrossel.scrollWidth-carrossel.clientWidth;
+            const cartao=carrossel.querySelector('.produto,.servico');
 
-            if (!cartao || limite <= 5) return;
+            if(!cartao || limite<=5) return;
 
-            if (carrossel.scrollLeft >= limite - 5) {
-                carrossel.scrollTo({ left: 0, behavior: 'smooth' });
+            if(carrossel.scrollLeft>=limite-5) {
+                carrossel.scrollTo({left:0,behavior:'smooth'});
             } else {
                 carrossel.scrollBy({
-                    left: cartao.getBoundingClientRect().width + 24,
-                    behavior: 'smooth'
+                    left:cartao.getBoundingClientRect().width+24,
+                    behavior:'smooth'
                 });
             }
-        }, 3500);
+        },3500);
     }
 
-    carrossel.addEventListener('mouseenter', pararAutomatico);
-    carrossel.addEventListener('mouseleave', iniciarAutomatico);
-    carrossel.addEventListener('touchstart', pararAutomatico);
-    carrossel.addEventListener('touchend', iniciarAutomatico);
-    carrossel.addEventListener('focusin', pararAutomatico);
-    carrossel.addEventListener('focusout', iniciarAutomatico);
+    carrossel.addEventListener('mouseenter',parar);
+    carrossel.addEventListener('mouseleave',iniciar);
+    carrossel.addEventListener('touchstart',parar);
+    carrossel.addEventListener('touchend',iniciar);
+    carrossel.addEventListener('focusin',parar);
+    carrossel.addEventListener('focusout',iniciar);
 
-    iniciarAutomatico();
+    iniciar();
 });
 </script>
 
 <!-- CHATBOT N8N -->
+
 <script type="module">
-import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+import { createChat } from
+'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
 createChat({
-    webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
-    mode: 'window',
-    defaultLanguage: 'pt',
-    showWelcomeScreen: false,
-    initialMessages: [
+    webhookUrl:'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
+
+    mode:'window',
+    defaultLanguage:'pt',
+    showWelcomeScreen:false,
+
+    initialMessages:[
         'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
         'Sou o assistente virtual. Como posso ajudar?'
     ],
-    i18n: {
-        pt: {
-            title: 'Loja de Tecnologia Uíge',
-            subtitle: 'Atendimento virtual',
-            inputPlaceholder: 'Escreva a sua pergunta...',
-            getStarted: 'Nova conversa'
+
+    i18n:{
+        pt:{
+            title:'Loja de Tecnologia Uíge',
+            subtitle:'Atendimento virtual',
+            inputPlaceholder:'Escreva a sua pergunta...',
+            getStarted:'Nova conversa'
         }
     }
 });
