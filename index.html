@@ -447,7 +447,9 @@
     <p>Loja de Tecnologia Uíge</p>
     <p>Projecto de Inteligência Artificial I</p>
 </footer>
-
+<button id="limpar-chat" class="botao-limpar-chat">
+    🗑️ Limpar conversa
+</button>
 <!-- CHATBOT N8N: MANTER ESTA INTEGRAÇÃO -->
 
 <link
@@ -467,6 +469,25 @@
         --chat--message--border-radius: 12px;
         --chat--window--border-radius: 18px;
     }
+    .botao-limpar-chat {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    z-index: 99999;
+    background: #123c69;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.botao-limpar-chat:hover {
+    background: #2876a8;
+}
 
     /* Melhorar a janela do chatbot */
     .n8n-chat .chat-window {
