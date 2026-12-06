@@ -1,128 +1,309 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Loja de Tecnologia Uíge</title>
+
+    <meta name="description" content="Loja de Tecnologia Uíge - Produtos, serviços e atendimento virtual inteligente.">
+
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background: #f2f5f9;
+            background: #f4f7fb;
             color: #263445;
             line-height: 1.6;
         }
 
+        :root {
+            --azul: #123c69;
+            --azul-claro: #2876a8;
+            --amarelo: #f2a900;
+            --branco: #ffffff;
+        }
+
+        /* CABEÇALHO */
+
         header {
-            background: #123c69;
+            background: var(--azul);
             color: white;
-            padding: 22px 8%;
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 12px;
         }
 
-        header h1 {
-            font-size: 23px;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 18px;
+            font-weight: bold;
+            transition: .3s;
         }
 
+        nav a:hover {
+            color: var(--amarelo);
+        }
+
+        /* DESTAQUE PRINCIPAL */
+
         .hero {
-            background: linear-gradient(120deg, #123c69, #2876a8);
+            min-height: 480px;
+            padding: 75px 7%;
+            display: flex;
+            align-items: center;
             color: white;
-            text-align: center;
-            padding: 75px 20px;
+            background:
+                linear-gradient(90deg,
+                rgba(10,35,65,.95),
+                rgba(10,35,65,.55)),
+                url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+        }
+
+        .hero-conteudo {
+            max-width: 650px;
         }
 
         .hero h2 {
-            font-size: 34px;
-            margin-bottom: 15px;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 20px;
         }
 
         .hero p {
-            max-width: 650px;
-            margin: auto;
+            font-size: 18px;
+            margin-bottom: 25px;
         }
 
         .botao {
             display: inline-block;
-            background: #f2a900;
+            background: var(--amarelo);
             color: #172b45;
-            padding: 13px 25px;
+            padding: 14px 25px;
             border-radius: 7px;
             text-decoration: none;
             font-weight: bold;
-            margin-top: 22px;
+            transition: .3s;
         }
 
+        .botao:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* CONTEÚDO */
+
         main {
-            max-width: 1050px;
-            margin: 35px auto;
-            padding: 0 20px;
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 22px;
         }
 
         section {
-            background: white;
-            padding: 28px;
-            margin-bottom: 25px;
-            border-radius: 12px;
+            margin-bottom: 55px;
         }
 
-        h2 {
-            color: #123c69;
-            margin-bottom: 15px;
+        .titulo-seccao {
+            text-align: center;
+            margin-bottom: 30px;
         }
+
+        .titulo-seccao h2 {
+            color: var(--azul);
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .titulo-seccao p {
+            color: #64748b;
+        }
+
+        /* PRODUTOS */
 
         .produtos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
 
         .produto {
-            background: #f2f5f9;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .produto:hover {
+            transform: translateY(-6px);
+        }
+
+        .produto img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .produto-info {
             padding: 22px;
-            border-radius: 9px;
             text-align: center;
         }
 
         .produto h3 {
-            color: #123c69;
-            margin-bottom: 8px;
+            color: var(--azul);
+            margin-bottom: 10px;
         }
+
+        /* SERVIÇOS */
+
+        .servicos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .servico {
+            background: white;
+            padding: 28px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.06);
+        }
+
+        .servico .icone {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .servico h3 {
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        /* ATENDIMENTO */
+
+        .atendimento {
+            background: var(--azul);
+            color: white;
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .atendimento h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .atendimento p {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* RODAPÉ */
 
         footer {
-            background: #123c69;
+            background: #0b2949;
             color: white;
+            padding: 28px 15px;
             text-align: center;
-            padding: 22px;
         }
 
-        @media (max-width: 600px) {
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 850px) {
+            .produtos,
+            .servicos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             header {
                 justify-content: center;
                 text-align: center;
             }
 
+            nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 12px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
             nav a {
-                margin: 5px;
-                display: inline-block;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 420px;
+                padding: 55px 22px;
+                background-position: center;
             }
 
             .hero h2 {
-                font-size: 27px;
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            main {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .produtos,
+            .servicos {
+                grid-template-columns: 1fr;
+            }
+
+            .produto img {
+                height: 210px;
+            }
+
+            .titulo-seccao h2 {
+                font-size: 25px;
+            }
+
+            .atendimento {
+                padding: 35px 18px;
             }
         }
     </style>
@@ -131,7 +312,8 @@
 <body>
 
 <header>
-    <h1>Loja de Tecnologia Uíge</h1>
+    <div class="logo">Loja de Tecnologia Uíge</div>
+
     <nav>
         <a href="#inicio">Início</a>
         <a href="#produtos">Produtos</a>
@@ -140,131 +322,138 @@
     </nav>
 </header>
 
+<!-- DESTAQUE PRINCIPAL -->
+
 <div class="hero" id="inicio">
-    <h2>Bem-vindo à Loja de Tecnologia Uíge</h2>
-    <p>
-        Encontre soluções tecnológicas e receba atendimento
-        virtual através do nosso chatbot inteligente.
-    </p>
+    <div class="hero-conteudo">
+        <h2>Tecnologia e inovação ao seu alcance</h2>
+
+        <p>
+            Descubra soluções tecnológicas, conheça os nossos produtos
+            e obtenha atendimento através do nosso chatbot inteligente.
+        </p>
+
+        <a href="#produtos" class="botao">
+            Explorar produtos
+        </a>
+    </div>
 </div>
 
 <main>
 
+    <!-- PRODUTOS -->
+
     <section id="produtos">
-        <h2>Os nossos produtos</h2>
+
+        <div class="titulo-seccao">
+            <h2>Os nossos produtos</h2>
+            <p>Conheça as nossas principais categorias tecnológicas.</p>
+        </div>
 
         <div class="produtos">
+
             <div class="produto">
-                <h3>Computadores</h3>
-                <p>Informações sobre computadores e acessórios.</p>
+                <img
+                    src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+                    alt="Computador portátil">
+
+                <div class="produto-info">
+                    <h3>Computadores</h3>
+                    <p>Informações sobre computadores e equipamentos informáticos.</p>
+                </div>
             </div>
 
             <div class="produto">
-                <h3>Telemóveis</h3>
-                <p>Informações sobre dispositivos móveis.</p>
+                <img
+                    src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+                    alt="Telemóvel">
+
+                <div class="produto-info">
+                    <h3>Telemóveis</h3>
+                    <p>Conheça dispositivos móveis e as suas características.</p>
+                </div>
             </div>
 
             <div class="produto">
-                <h3>Acessórios</h3>
-                <p>Conheça acessórios tecnológicos.</p>
+                <img
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                    alt="Acessórios tecnológicos">
+
+                <div class="produto-info">
+                    <h3>Acessórios</h3>
+                    <p>Descubra acessórios e equipamentos tecnológicos.</p>
+                </div>
             </div>
+
         </div>
     </section>
 
+    <!-- SERVIÇOS -->
+
     <section id="servicos">
-        <h2>Os nossos serviços</h2>
-        <p>
-            Atendimento ao cliente, assistência técnica,
-            manutenção e reparação de equipamentos.
-        </p>
+
+        <div class="titulo-seccao">
+            <h2>Os nossos serviços</h2>
+            <p>Soluções para apoiar os nossos clientes.</p>
+        </div>
+
+        <div class="servicos">
+
+            <div class="servico">
+                <div class="icone">💬</div>
+                <h3>Atendimento</h3>
+                <p>Esclarecimento de dúvidas e apoio ao cliente.</p>
+            </div>
+
+            <div class="servico">
+                <div class="icone">🔧</div>
+                <h3>Assistência técnica</h3>
+                <p>Apoio técnico relacionado com equipamentos.</p>
+            </div>
+
+            <div class="servico">
+                <div class="icone">💻</div>
+                <h3>Manutenção</h3>
+                <p>Informações sobre manutenção e reparação.</p>
+            </div>
+
+        </div>
     </section>
 
+    <!-- CHATBOT -->
+
     <section id="contactos">
-        <h2>Atendimento virtual</h2>
-        <p>
-            O nosso chatbot está disponível para responder
-            a dúvidas sobre produtos, serviços e informações da loja.
-        </p>
+
+        <div class="atendimento">
+            <h2>Precisa de ajuda?</h2>
+
+            <p>
+                O nosso assistente virtual inteligente está disponível
+                para responder a questões sobre produtos, serviços
+                e informações da Loja de Tecnologia Uíge.
+            </p>
+
+            <p style="margin-top:18px;">
+                Clique no ícone de conversa no canto inferior
+                direito para iniciar o atendimento.
+            </p>
+        </div>
+
     </section>
 
 </main>
 
 <footer>
-    <p>Loja de Tecnologia Uíge | Projecto de Inteligência Artificial I</p>
+    <p>Loja de Tecnologia Uíge</p>
+    <p>Projecto de Inteligência Artificial I</p>
 </footer>
-    
-<style>
-    .chat-flutuante {
-        position: fixed;
-        right: 22px;
-        bottom: 22px;
-        z-index: 9999;
-    }
 
-    .chat-botao {
-        width: 62px;
-        height: 62px;
-        border: none;
-        border-radius: 50%;
-        background: #123c69;
-        color: white;
-        font-size: 27px;
-        cursor: pointer;
-        box-shadow: 0 4px 15px rgba(0,0,0,.25);
-    }
+<!-- CHATBOT N8N: MANTER ESTA INTEGRAÇÃO -->
 
-    .chat-janela {
-        display: none;
-        position: absolute;
-        right: 0;
-        bottom: 75px;
-        width: 350px;
-        height: 480px;
-        background: white;
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 4px 20px rgba(0,0,0,.25);
-    }
-
-    .chat-janela iframe {
-        width: 100%;
-        height: 100%;
-        border: none;
-    }
-
-    @media (max-width: 400px) {
-        .chat-janela {
-            width: calc(100vw - 30px);
-            height: 430px;
-        }
-    }
-</style>
-
-<div class="chat-flutuante">
-    <div class="chat-janela" id="janelaChat">
-        <iframe
-            src="https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat"
-            title="Chatbot Loja de Tecnologia Uíge">
-        </iframe>
-    </div>
-
-    <button class="chat-botao"
-        onclick="abrirChat()"
-        aria-label="Abrir ou fechar chatbot">
-        💬
-    </button>
-</div>
-
-<script>
-    function abrirChat() {
-        const chat = document.getElementById("janelaChat");
-
-        chat.style.display =
-            chat.style.display === "block" ? "none" : "block";
-    }
-</script>
-    
-<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<link
+    href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+    rel="stylesheet"
+/>
 
 <style>
     :root {
@@ -276,17 +465,21 @@
 </style>
 
 <script type="module">
-    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+    import {
+        createChat
+    } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
         webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
         mode: 'window',
         defaultLanguage: 'pt',
         showWelcomeScreen: false,
+
         initialMessages: [
             'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
             'Como posso ajudar?'
         ],
+
         i18n: {
             pt: {
                 title: 'Loja de Tecnologia Uíge',
@@ -297,6 +490,7 @@
         }
     });
 </script>
+
 </body>
 </html>
 
