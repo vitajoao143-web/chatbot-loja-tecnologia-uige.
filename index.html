@@ -276,6 +276,43 @@
             chat.style.display === "block" ? "none" : "block";
     }
 </script>
+    
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+<style>
+    :root {
+        --chat--color-primary: #123c69;
+        --chat--color-primary-shade-50: #0d3157;
+        --chat--window--width: 360px;
+        --chat--window--height: 500px;
+    }
+</style>
+
+<script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+        webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
+        mode: 'window',
+        defaultLanguage: 'pt',
+        showWelcomeScreen: false,
+        initialMessages: [
+            'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
+            'Como posso ajudar?'
+        ],
+        i18n: {
+            pt: {
+                title: 'Loja de Tecnologia Uíge',
+                subtitle: 'Atendimento virtual',
+                inputPlaceholder: 'Escreva a sua pergunta...',
+                getStarted: 'Nova conversa'
+            }
+        }
+    });
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
