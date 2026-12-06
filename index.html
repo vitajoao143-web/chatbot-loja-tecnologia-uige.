@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -17,16 +18,7 @@
 
         html {
             scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #263445;
-            line-height: 1.6;
-            body {
-    padding-top: 75px;
-}
+            scroll-padding-top: 110px;
         }
 
         :root {
@@ -36,35 +28,39 @@
             --branco: #ffffff;
         }
 
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+            line-height: 1.6;
+        }
+
         /* CABEÇALHO */
 
- header {
-    background: var(--azul);
-    color: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10000;
-    box-shadow: 0 3px 12px rgba(0,0,0,.15);
-}
+        header {
+            background: var(--azul);
+            color: white;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            box-shadow: 0 3px 12px rgba(0,0,0,.15);
+        }
 
         .logo {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: bold;
         }
 
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 22px;
+            gap: 20px;
         }
 
         nav a {
@@ -81,7 +77,7 @@
         /* DESTAQUE PRINCIPAL */
 
         .hero {
-            min-height: 480px;
+            min-height: 440px;
             padding: 75px 7%;
             display: flex;
             align-items: center;
@@ -113,7 +109,7 @@
             display: inline-block;
             background: var(--amarelo);
             color: #172b45;
-            padding: 14px 25px;
+            padding: 13px 24px;
             border-radius: 7px;
             text-decoration: none;
             font-weight: bold;
@@ -129,17 +125,18 @@
 
         main {
             max-width: 1150px;
-            margin: 55px auto;
+            margin: 45px auto;
             padding: 0 22px;
         }
 
         section {
             margin-bottom: 55px;
+            scroll-margin-top: 110px;
         }
 
         .titulo-seccao {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .titulo-seccao h2 {
@@ -152,15 +149,32 @@
             color: #64748b;
         }
 
-        /* PRODUTOS */
+        /* CARROSSEL */
 
-        .produtos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+        .carrossel-container {
+            position: relative;
+            width: 100%;
         }
 
+        .carrossel {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding: 12px 5px 22px;
+            scrollbar-width: none;
+        }
+
+        .carrossel::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* CARTÕES DE PRODUTOS */
+
         .produto {
+            flex: 0 0 340px;
+            scroll-snap-align: start;
             background: white;
             border-radius: 14px;
             overflow: hidden;
@@ -169,7 +183,7 @@
         }
 
         .produto:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
         }
 
         .produto img {
@@ -189,30 +203,61 @@
             margin-bottom: 10px;
         }
 
-        /* SERVIÇOS */
-
-        .servicos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+        /* CARTÕES DE SERVIÇOS */
 
         .servico {
+            flex: 0 0 340px;
+            scroll-snap-align: start;
             background: white;
-            padding: 28px 20px;
+            padding: 30px 22px;
             text-align: center;
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: 0 5px 18px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .servico:hover {
+            transform: translateY(-5px);
         }
 
         .servico .icone {
-            font-size: 38px;
+            font-size: 40px;
             margin-bottom: 12px;
         }
 
         .servico h3 {
             color: var(--azul);
             margin-bottom: 10px;
+        }
+
+        /* SETAS DO CARROSSEL */
+
+        .seta-carrossel {
+            position: absolute;
+            top: 45%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: var(--azul);
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(0,0,0,.2);
+        }
+
+        .seta-carrossel:hover {
+            background: var(--azul-claro);
+        }
+
+        .seta-esquerda {
+            left: -15px;
+        }
+
+        .seta-direita {
+            right: -15px;
         }
 
         /* ATENDIMENTO */
@@ -244,14 +289,60 @@
             text-align: center;
         }
 
+        /* BOTÃO LIMPAR CONVERSA */
+
+        .botao-limpar-chat {
+            position: fixed;
+            right: 20px;
+            bottom: 85px;
+            z-index: 99999;
+            background: #123c69;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px rgba(0,0,0,.2);
+        }
+
+        .botao-limpar-chat:hover {
+            background: #2876a8;
+        }
+
+        /* ESTILO DO CHATBOT */
+
+        :root {
+            --chat--color-primary: #123c69;
+            --chat--color-primary-shade-50: #0d3157;
+            --chat--color-primary-shade-100: #092746;
+            --chat--window--width: 420px;
+            --chat--window--height: 620px;
+            --chat--border-radius: 16px;
+            --chat--message--border-radius: 12px;
+            --chat--window--border-radius: 18px;
+        }
+
+        .n8n-chat .chat-window {
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            box-shadow: 0 10px 40px rgba(0,0,0,.20) !important;
+        }
+
+        .n8n-chat .chat-message {
+            line-height: 1.5 !important;
+            font-size: 14px !important;
+        }
+
+        .n8n-chat textarea {
+            font-size: 15px !important;
+            border-radius: 10px !important;
+        }
+
         /* RESPONSIVIDADE */
 
         @media (max-width: 850px) {
-            .produtos,
-            .servicos {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
             header {
                 justify-content: center;
                 text-align: center;
@@ -264,11 +355,12 @@
 
         @media (max-width: 600px) {
             header {
-                padding: 18px 12px;
+                padding: 12px 10px;
+                gap: 10px;
             }
 
             .logo {
-                font-size: 19px;
+                font-size: 18px;
             }
 
             nav {
@@ -276,13 +368,12 @@
             }
 
             nav a {
-                font-size: 14px;
+                font-size: 13px;
             }
 
             .hero {
-                min-height: 420px;
-                padding: 55px 22px;
-                background-position: center;
+                min-height: 400px;
+                padding: 50px 22px;
             }
 
             .hero h2 {
@@ -298,266 +389,277 @@
                 padding: 0 15px;
             }
 
-            .produtos,
-            .servicos {
-                grid-template-columns: 1fr;
+            .titulo-seccao h2 {
+                font-size: 25px;
+            }
+
+            .produto,
+            .servico {
+                flex: 0 0 85%;
             }
 
             .produto img {
-                height: 210px;
+                height: 200px;
             }
 
-            .titulo-seccao h2 {
-                font-size: 25px;
+            .seta-carrossel {
+                width: 36px;
+                height: 36px;
+                font-size: 22px;
             }
 
             .atendimento {
                 padding: 35px 18px;
             }
+
+            .botao-limpar-chat {
+                right: 12px;
+                bottom: 80px;
+            }
+
+            :root {
+                --chat--window--width: calc(100vw - 24px);
+                --chat--window--height: 70vh;
+            }
         }
     </style>
+
+    <!-- ESTILO ORIGINAL DO N8N -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+        rel="stylesheet"
+    />
 </head>
 
 <body>
 
-<header>
-    <div class="logo">Loja de Tecnologia Uíge</div>
+    <!-- CABEÇALHO -->
 
-    <nav>
-        <a href="#inicio">Início</a>
-        <a href="#produtos">Produtos</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#contactos">Contactos</a>
-    </nav>
-</header>
+    <header>
+        <div class="logo">Loja de Tecnologia Uíge</div>
 
-<!-- DESTAQUE PRINCIPAL -->
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contactos">Contactos</a>
+        </nav>
+    </header>
 
-<div class="hero" id="inicio">
-    <div class="hero-conteudo">
-        <h2>Tecnologia e inovação ao seu alcance</h2>
+    <!-- DESTAQUE PRINCIPAL -->
 
-        <p>
-            Descubra soluções tecnológicas, conheça os nossos produtos
-            e obtenha atendimento através do nosso chatbot inteligente.
-        </p>
-
-        <a href="#produtos" class="botao">
-            Explorar produtos
-        </a>
-    </div>
-</div>
-
-<main>
-
-    <!-- PRODUTOS -->
-
-    <section id="produtos">
-
-        <div class="titulo-seccao">
-            <h2>Os nossos produtos</h2>
-            <p>Conheça as nossas principais categorias tecnológicas.</p>
-        </div>
-
-        <div class="produtos">
-
-            <div class="produto">
-                <img
-                    src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
-                    alt="Computador portátil">
-
-                <div class="produto-info">
-                    <h3>Computadores</h3>
-                    <p>Informações sobre computadores e equipamentos informáticos.</p>
-                </div>
-            </div>
-
-            <div class="produto">
-                <img
-                    src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
-                    alt="Telemóvel">
-
-                <div class="produto-info">
-                    <h3>Telemóveis</h3>
-                    <p>Conheça dispositivos móveis e as suas características.</p>
-                </div>
-            </div>
-
-            <div class="produto">
-                <img
-                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
-                    alt="Acessórios tecnológicos">
-
-                <div class="produto-info">
-                    <h3>Acessórios</h3>
-                    <p>Descubra acessórios e equipamentos tecnológicos.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SERVIÇOS -->
-
-    <section id="servicos">
-
-        <div class="titulo-seccao">
-            <h2>Os nossos serviços</h2>
-            <p>Soluções para apoiar os nossos clientes.</p>
-        </div>
-
-        <div class="servicos">
-
-            <div class="servico">
-                <div class="icone">💬</div>
-                <h3>Atendimento</h3>
-                <p>Esclarecimento de dúvidas e apoio ao cliente.</p>
-            </div>
-
-            <div class="servico">
-                <div class="icone">🔧</div>
-                <h3>Assistência técnica</h3>
-                <p>Apoio técnico relacionado com equipamentos.</p>
-            </div>
-
-            <div class="servico">
-                <div class="icone">💻</div>
-                <h3>Manutenção</h3>
-                <p>Informações sobre manutenção e reparação.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CHATBOT -->
-
-    <section id="contactos">
-
-        <div class="atendimento">
-            <h2>Precisa de ajuda?</h2>
+    <div class="hero" id="inicio">
+        <div class="hero-conteudo">
+            <h2>Tecnologia e inovação ao seu alcance</h2>
 
             <p>
-                O nosso assistente virtual inteligente está disponível
-                para responder a questões sobre produtos, serviços
-                e informações da Loja de Tecnologia Uíge.
+                Descubra soluções tecnológicas, conheça os nossos produtos
+                e obtenha atendimento através do nosso chatbot inteligente.
             </p>
 
-            <p style="margin-top:18px;">
-                Clique no ícone de conversa no canto inferior
-                direito para iniciar o atendimento.
-            </p>
+            <a href="#produtos" class="botao">
+                Explorar produtos
+            </a>
         </div>
+    </div>
 
-    </section>
+    <main>
 
-</main>
+        <!-- PRODUTOS -->
 
-<footer>
-    <p>Loja de Tecnologia Uíge</p>
-    <p>Projecto de Inteligência Artificial I</p>
-</footer>
-<button id="limpar-chat" class="botao-limpar-chat">
-    🗑️ Limpar conversa
-</button>
-<!-- CHATBOT N8N: MANTER ESTA INTEGRAÇÃO -->
+        <section id="produtos">
 
-<link
-    href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
-    rel="stylesheet"
-/>
-<style>
-    :root {
-        --chat--color-primary: #123c69;
-        --chat--color-primary-shade-50: #0d3157;
-        --chat--color-primary-shade-100: #092746;
+            <div class="titulo-seccao">
+                <h2>Os nossos produtos</h2>
+                <p>Conheça as nossas principais categorias tecnológicas.</p>
+            </div>
 
-        --chat--window--width: 420px;
-        --chat--window--height: 620px;
+            <div class="carrossel-container">
 
-        --chat--border-radius: 16px;
-        --chat--message--border-radius: 12px;
-        --chat--window--border-radius: 18px;
-    }
-    .botao-limpar-chat {
-    position: fixed;
-    right: 20px;
-    bottom: 85px;
-    z-index: 99999;
-    background: #123c69;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 11px 16px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: bold;
-    box-shadow: 0 3px 12px rgba(0,0,0,.2);
-}
+                <button class="seta-carrossel seta-esquerda"
+                    onclick="moverCarrossel('produtos-carrossel', -1)"
+                    aria-label="Produtos anteriores">
+                    &#8249;
+                </button>
 
-.botao-limpar-chat:hover {
-    background: #2876a8;
-}
+                <div class="carrossel" id="produtos-carrossel">
 
-    /* Melhorar a janela do chatbot */
-    .n8n-chat .chat-window {
-        border-radius: 18px !important;
-        overflow: hidden !important;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.20) !important;
-    }
+                    <div class="produto">
+                        <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+                            alt="Computador portátil">
 
-    /* Melhorar as mensagens */
-    .n8n-chat .chat-message {
-        line-height: 1.5 !important;
-        font-size: 14px !important;
-    }
+                        <div class="produto-info">
+                            <h3>Computadores</h3>
+                            <p>Informações sobre computadores e equipamentos informáticos.</p>
+                        </div>
+                    </div>
 
-    /* Melhorar a área de escrita */
-    .n8n-chat textarea {
-        font-size: 15px !important;
-        border-radius: 10px !important;
-    }
+                    <div class="produto">
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+                            alt="Telemóvel">
 
-    /* Adaptação para telemóveis */
-    @media (max-width: 480px) {
-        :root {
-            --chat--window--width: calc(100vw - 24px);
-            --chat--window--height: 70vh;
+                        <div class="produto-info">
+                            <h3>Telemóveis</h3>
+                            <p>Conheça dispositivos móveis e as suas características.</p>
+                        </div>
+                    </div>
+
+                    <div class="produto">
+                        <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                            alt="Acessórios tecnológicos">
+
+                        <div class="produto-info">
+                            <h3>Acessórios</h3>
+                            <p>Descubra acessórios e equipamentos tecnológicos.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="seta-carrossel seta-direita"
+                    onclick="moverCarrossel('produtos-carrossel', 1)"
+                    aria-label="Próximos produtos">
+                    &#8250;
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+
+        <section id="servicos">
+
+            <div class="titulo-seccao">
+                <h2>Os nossos serviços</h2>
+                <p>Soluções para apoiar os nossos clientes.</p>
+            </div>
+
+            <div class="carrossel-container">
+
+                <button class="seta-carrossel seta-esquerda"
+                    onclick="moverCarrossel('servicos-carrossel', -1)"
+                    aria-label="Serviços anteriores">
+                    &#8249;
+                </button>
+
+                <div class="carrossel" id="servicos-carrossel">
+
+                    <div class="servico">
+                        <div class="icone">💬</div>
+                        <h3>Atendimento</h3>
+                        <p>Esclarecimento de dúvidas e apoio ao cliente.</p>
+                    </div>
+
+                    <div class="servico">
+                        <div class="icone">🔧</div>
+                        <h3>Assistência técnica</h3>
+                        <p>Apoio técnico relacionado com equipamentos.</p>
+                    </div>
+
+                    <div class="servico">
+                        <div class="icone">💻</div>
+                        <h3>Manutenção</h3>
+                        <p>Informações sobre manutenção e reparação.</p>
+                    </div>
+
+                </div>
+
+                <button class="seta-carrossel seta-direita"
+                    onclick="moverCarrossel('servicos-carrossel', 1)"
+                    aria-label="Próximos serviços">
+                    &#8250;
+                </button>
+
+            </div>
+        </section>
+
+        <!-- CONTACTOS E CHATBOT -->
+
+        <section id="contactos">
+
+            <div class="atendimento">
+                <h2>Precisa de ajuda?</h2>
+
+                <p>
+                    O nosso assistente virtual inteligente está disponível
+                    para responder a questões sobre produtos, serviços
+                    e informações da Loja de Tecnologia Uíge.
+                </p>
+
+                <p style="margin-top:18px;">
+                    Clique no ícone de conversa no canto inferior
+                    direito para iniciar o atendimento.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <p>Loja de Tecnologia Uíge</p>
+        <p>Projecto de Inteligência Artificial I</p>
+    </footer>
+
+    <!-- BOTÃO PARA LIMPAR A CONVERSA -->
+
+    <button id="limpar-chat" class="botao-limpar-chat">
+        🗑️ Limpar conversa
+    </button>
+
+    <!-- FUNÇÃO DOS CARROSSÉIS -->
+
+    <script>
+        function moverCarrossel(id, direcao) {
+            const carrossel = document.getElementById(id);
+
+            carrossel.scrollBy({
+                left: direcao * 360,
+                behavior: 'smooth'
+            });
         }
-    }
-</style>
+    </script>
 
-<script type="module">
-    import {
-        createChat
-        
-    } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+    <!-- INTEGRAÇÃO DO CHATBOT N8N -->
 
-    createChat({
-        webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
-        mode: 'window',
-        defaultLanguage: 'pt',
-        showWelcomeScreen: false,
+    <script type="module">
+        import {
+            createChat
+        } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
-        initialMessages: [
-            'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
-            'Como posso ajudar?'
-        ],
+        createChat({
+            webhookUrl: 'https://makaya16.app.n8n.cloud/webhook/be5408be-673e-4956-abb2-e9ab73e920ed/chat',
 
-        i18n: {
-            pt: {
-                title: 'Loja de Tecnologia Uíge',
-                subtitle: 'Atendimento virtual',
-                inputPlaceholder: 'Escreva a sua pergunta...',
-                getStarted: 'Nova conversa'
+            mode: 'window',
+            defaultLanguage: 'pt',
+            showWelcomeScreen: false,
+
+            initialMessages: [
+                'Olá! Bem-vindo à Loja de Tecnologia Uíge!',
+                'Como posso ajudar?'
+            ],
+
+            i18n: {
+                pt: {
+                    title: 'Loja de Tecnologia Uíge',
+                    subtitle: 'Atendimento virtual',
+                    inputPlaceholder: 'Escreva a sua pergunta...',
+                    getStarted: 'Nova conversa'
+                }
             }
-        }
-    });
-    document.getElementById('limpar-chat').addEventListener('click', () => {
-    localStorage.removeItem('n8n-chat/sessionId');
-    window.location.reload();
-});
-</script>
+        });
+
+        // Botão para tentar iniciar uma nova sessão
+        document.getElementById('limpar-chat').addEventListener('click', () => {
+            localStorage.removeItem('n8n-chat/sessionId');
+            window.location.reload();
+        });
+    </script>
 
 </body>
 </html>
-
